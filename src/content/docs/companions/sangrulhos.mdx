@@ -3,7 +3,7 @@ title: Sangrulhos
 description: Sangrulhos are collectible Sangria Falls creatures that each give an attribute bonus. Equipping up to 2, energy and Vampiric Dust, lineages, and Richard's quest.
 summary: Sangrulhos give one attribute bonus each while equipped (up to 2; two of the same type stack). They lose energy in combat and are recharged with Vampiric Dust. Eggs come from Ressonador; duplicates fuse.
 status: written
-lastVerified: 2026-11-22
+lastVerified: 2026-12-20
 sources:
   - sangrulhos
 labels: [official]
@@ -13,12 +13,19 @@ sidebar:
 
 import QuickFacts from '../../../components/QuickFacts.astro';
 import Command from '../../../components/Command.astro';
+import Label from '../../../components/Label.astro';
+import FilterTable from '../../../components/FilterTable.astro';
 import { Aside } from '@astrojs/starlight/components';
+import { LINEAGES, OBSERVED_ON, OFFICIAL_TYPE_COUNT } from '../../../data/sangrulho-observations';
+
+export const RARITIES = ['Legendary', 'Rare', 'Common'];
+export const fmt = (t, v) => `+${t.unit === '' ? v : v.toFixed(1) + '%'}`;
+export const observedCount = LINEAGES.reduce((n, l) => n + l.types.length, 0);
 
 <QuickFacts
 	facts={[
 		['Equipped', 'Up to 2'],
-		['Lineages', 'Draconic, Gargoyle, Raven, Bat'],
+		['Lineages', 'Draconic, Gargoyle, Raven, Bat (the English panel shows Wyvern and Crow)'],
 		['Master', 'Richard (Sangrulhos teleporter at the city hub)'],
 		['Open', 'F7, or .sangrulhos'],
 	]}
@@ -53,8 +60,44 @@ After Richard's 30, it comes from the quests of the **Oakveil Woodlands Outpost*
 
 ## Collection
 
-The tabs split your collection by lineage (**DRACONIC, GARGOYLE, RAVEN, BAT**), and the **EGGS** tab holds unhatched eggs.
+The tabs split your collection by lineage, and the **EGGS** tab holds unhatched eggs. The official guide calls the lineage tabs **DRACONIC, GARGOYLE, RAVEN, BAT**. In the English game client the panel shows **WYVERN** and **CROW** instead of Draconic and Raven. <Label type="verify" />
+
+Each tab shows how many Sangrulhos you have in that lineage. It lists them **best first**, with columns for rarity, name, main attribute, energy and the slot each one is equipped in (**Slot 1** or **Slot 2**).
 
 <Command cmd=".sangrulhos">Opens the Sangrulhos panel.</Command>
+
+## Types seen in the game <Label type="verify" />
+
+The official guide says there are {OFFICIAL_TYPE_COUNT} types and doesn't list them. The panel's **?** button shows each type's attribute range. The table below comes from one player's collection, copied from the F7 panel on {OBSERVED_ON}. They show {observedCount} of the types.
+
+- **These aren't ranges.** Each value is one Sangrulho that player owned, so the real minimum and maximum can be lower or higher.
+- **Names and attributes are copied exactly as the English client shows them.**
+- **Rarer copies had higher values.** In this collection, every Rare or Legendary was worth more than the Common copies of the same type. For example, Carnyx was +6 as a Common and +11 as a Rare.
+
+<FilterTable placeholder="Filter by name, attribute or lineage…">
+	<table>
+		<thead>
+			<tr><th>Lineage</th><th>Name</th><th>Main attribute</th><th>Values seen</th></tr>
+		</thead>
+		<tbody>
+			{LINEAGES.flatMap((l) =>
+				l.types.map((t) => (
+					<tr>
+						<td>{l.label}</td>
+						<td>{t.name}</td>
+						<td>{t.attribute}</td>
+						<td>{RARITIES.filter((r) => t.seen[r]).map((r) => `${r}: ${t.seen[r].map((v) => fmt(t, v)).join(', ')}`).join(' · ')}</td>
+					</tr>
+				))
+			)}
+		</tbody>
+	</table>
+</FilterTable>
+
+The fourth tab's name was cut off in the screenshot. It's listed here as Bat, because that's the guide's name for the fourth tab and the icons are bats.
+
+**Energy labels.** Next to the energy bar, the panel shows a word. Sangrulhos at 47% and 51% showed **Normal**, and one at 40% showed **Weakened**. The guide says the bonus drops below 40%. The 40% shown may be rounded down from a value just under 40%, but that hasn't been checked.
+
+Seen something missing or different? [Report it](/about/contributing/), ideally with a screenshot of the **?** panel.
 
 More: [Eggs](/companions/sangrulho-eggs/) · [Fusion](/companions/sangrulho-fusion/)
