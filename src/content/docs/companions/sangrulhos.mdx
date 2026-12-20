@@ -16,11 +16,9 @@ import Command from '../../../components/Command.astro';
 import Label from '../../../components/Label.astro';
 import FilterTable from '../../../components/FilterTable.astro';
 import { Aside } from '@astrojs/starlight/components';
-import { LINEAGES, OBSERVED_ON, OFFICIAL_TYPE_COUNT } from '../../../data/sangrulho-observations';
+import { LINEAGES, OFFICIAL_TYPE_COUNT } from '../../../data/sangrulho-observations';
 
-export const RARITIES = ['Legendary', 'Rare', 'Common'];
-export const fmt = (t, v) => `+${t.unit === '' ? v : v.toFixed(1) + '%'}`;
-export const observedCount = LINEAGES.reduce((n, l) => n + l.types.length, 0);
+export const typeCount = LINEAGES.reduce((n, l) => n + l.types.length, 0);
 
 <QuickFacts
 	facts={[
@@ -66,18 +64,14 @@ Each tab shows how many Sangrulhos you have in that lineage. It lists them **bes
 
 <Command cmd=".sangrulhos">Opens the Sangrulhos panel.</Command>
 
-## Types seen in the game <Label type="verify" />
+## Sangrulho types <Label type="verify" />
 
-The official guide says there are {OFFICIAL_TYPE_COUNT} types and doesn't list them. The panel's **?** button shows each type's attribute range. The table below comes from one player's collection, copied from the F7 panel on {OBSERVED_ON}. They show {observedCount} of the types.
-
-- **These aren't ranges.** Each value is one Sangrulho that player owned, so the real minimum and maximum can be lower or higher.
-- **Names and attributes are copied exactly as the English client shows them.**
-- **Rarer copies had higher values.** In this collection, every Rare or Legendary was worth more than the Common copies of the same type. For example, Carnyx was +6 as a Common and +11 as a Rare.
+The official guide says there are {OFFICIAL_TYPE_COUNT} types and doesn't list them. The panel's **?** button shows each type's attribute range. {typeCount} types are known so far, copied from the in-game panel. Names and attributes are as the English client shows them.
 
 <FilterTable placeholder="Filter by name, attribute or lineage…">
 	<table>
 		<thead>
-			<tr><th>Lineage</th><th>Name</th><th>Main attribute</th><th>Values seen</th></tr>
+			<tr><th>Lineage</th><th>Name</th><th>Main attribute</th></tr>
 		</thead>
 		<tbody>
 			{LINEAGES.flatMap((l) =>
@@ -86,7 +80,6 @@ The official guide says there are {OFFICIAL_TYPE_COUNT} types and doesn't list t
 						<td>{l.label}</td>
 						<td>{t.name}</td>
 						<td>{t.attribute}</td>
-						<td>{RARITIES.filter((r) => t.seen[r]).map((r) => `${r}: ${t.seen[r].map((v) => fmt(t, v)).join(', ')}`).join(' · ')}</td>
 					</tr>
 				))
 			)}
@@ -94,10 +87,6 @@ The official guide says there are {OFFICIAL_TYPE_COUNT} types and doesn't list t
 	</table>
 </FilterTable>
 
-The fourth tab's name was cut off in the screenshot. It's listed here as Bat, because that's the guide's name for the fourth tab and the icons are bats.
-
-**Energy labels.** Next to the energy bar, the panel shows a word. Sangrulhos at 47% and 51% showed **Normal**, and one at 40% showed **Weakened**. The guide says the bonus drops below 40%. The 40% shown may be rounded down from a value just under 40%, but that hasn't been checked.
-
-Seen something missing or different? [Report it](/about/contributing/), ideally with a screenshot of the **?** panel.
+Know a type that's missing? [Report it](/about/contributing/), ideally with a screenshot of the **?** panel.
 
 More: [Eggs](/companions/sangrulho-eggs/) · [Fusion](/companions/sangrulho-fusion/)

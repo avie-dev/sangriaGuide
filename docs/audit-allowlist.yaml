@@ -77,9 +77,6 @@ classes/choosing-a-class:
 
 companions/sangrulhos:
   - { n: 50, why: 'The guide says the bonus drops "to half" below 10% energy' }
-  - { n: 11, why: 'Carnyx Rare value seen in the in-game panel (src/data/sangrulho-observations.ts), labelled as unverified' }
-  - { n: 47, why: 'Energy percentage seen in the in-game panel, labelled as unverified' }
-  - { n: 51, why: 'Energy percentage seen in the in-game panel, labelled as unverified' }
 
 equipment/builds-tank:
   - { n: 360, why: '+9 Health × 10 levels × 4 pieces' }
